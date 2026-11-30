@@ -1,4 +1,4 @@
-package com.joysistvi.recordingapp.main;
+package com.joysistvi.recordingapp.main.App.main;
 import org.mindrot.jbcrypt.BCrypt;
 import java.sql.*;
 //import java.util.Scanner;
