@@ -11,9 +11,15 @@ public class ArtistView {
 
     private final ArtistService artistService;
     private final Scanner scanner = new Scanner(System.in);
+    //temp
+    private final AlbumView albumView;
 
-    public ArtistView(ArtistService artistService) {
+    public ArtistView(
+            ArtistService artistService,
+            AlbumView albumView) {
+
         this.artistService = artistService;
+        this.albumView = albumView;
     }
 
     public void displayAllArtists() {
@@ -55,7 +61,8 @@ public class ArtistView {
             String name = scanner.nextLine();
 
             if (name.trim().equals("0")) {
-                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Artist Management...");
+                System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -125,7 +132,8 @@ public class ArtistView {
             );
 
             if (id == null) {
-                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Artist Management...");
+                System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -189,7 +197,8 @@ public class ArtistView {
             );
 
             if (id == null) {
-                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Artist Management...");
+                System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -210,7 +219,8 @@ public class ArtistView {
             String newName = scanner.nextLine();
 
             if (newName.trim().equals("0")) {
-                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Artist Management...");
+                System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -255,7 +265,8 @@ public class ArtistView {
             );
 
             if (id == null) {
-                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Artist Management...");
+                System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -314,7 +325,8 @@ public class ArtistView {
             );
 
             if (id == null) {
-                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Artist Management...");
+                System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -367,7 +379,8 @@ public class ArtistView {
             String keyword = scanner.nextLine();
 
             if (keyword.trim().equals("0")) {
-                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Artist Management...");
+                System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -410,7 +423,8 @@ public class ArtistView {
         return null;
     }
 
-    public void run() {
+    //public void run() {
+    private void runArtistManagement(){
 
         boolean running = true;
 
@@ -467,7 +481,8 @@ public class ArtistView {
 
                 case "0":
                     running = false;
-                    System.out.println("Exiting Artist Management...");
+                    //System.out.println("Exiting Artist Management...");
+                    System.out.println("Returning to Main Menu...");
                     break;
 
                 default:
@@ -522,6 +537,38 @@ public class ArtistView {
             System.out.println("Invalid choice. Please enter Y, N, or 0.");
         }
     }
+    public void run() {
 
+        while (true) {
 
+            System.out.println("\n================================");
+            System.out.println("       RECORDING STUDIO APP");
+            System.out.println("================================");
+            System.out.println("1. Artist Management");
+            System.out.println("2. Album Management");
+            System.out.println("0. Exit Application");
+            System.out.println("================================");
+            System.out.print("Enter your choice: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+
+                case "1":
+                    runArtistManagement();
+                    break;
+
+                case "2":
+                    albumView.run();
+                    break;
+
+                case "0":
+                    System.out.println("Exiting Recording Studio App...");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        }
+    }
 }
