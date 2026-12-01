@@ -1,5 +1,5 @@
 
-package com.joysistvi.recordingapp.main.App.config;
+package com.joysistvi.recordingapp.config;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

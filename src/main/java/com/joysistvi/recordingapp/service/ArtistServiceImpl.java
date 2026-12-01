@@ -1,8 +1,8 @@
 
-package com.joysistvi.recordingapp.main.App.service;
+package com.joysistvi.recordingapp.service;
 
-import com.joysistvi.recordingapp.main.App.model.Artist;
-import com.joysistvi.recordingapp.main.App.repository.ArtistRepository;
+import com.joysistvi.recordingapp.model.Artist;
+import com.joysistvi.recordingapp.repository.ArtistRepository;
 
 import java.util.List;
 

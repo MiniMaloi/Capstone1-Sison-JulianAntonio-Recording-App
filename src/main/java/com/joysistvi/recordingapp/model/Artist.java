@@ -1,5 +1,5 @@
 
-package com.joysistvi.recordingapp.main.App.model;
+package com.joysistvi.recordingapp.model;
 
 public class Artist {
 

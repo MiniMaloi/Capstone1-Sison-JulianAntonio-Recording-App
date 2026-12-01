@@ -1,8 +1,8 @@
 
-package com.joysistvi.recordingapp.main.App.repository;
+package com.joysistvi.recordingapp.repository;
 
-import com.joysistvi.recordingapp.main.App.config.DbConnection;
-import com.joysistvi.recordingapp.main.App.model.Artist;
+import com.joysistvi.recordingapp.config.DbConnection;
+import com.joysistvi.recordingapp.model.Artist;
 
 import java.sql.*;
 import java.util.ArrayList;
