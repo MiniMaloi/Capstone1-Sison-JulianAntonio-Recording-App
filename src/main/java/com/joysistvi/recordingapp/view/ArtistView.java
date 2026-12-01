@@ -1,8 +1,9 @@
-
 package com.joysistvi.recordingapp.view;
 
 import com.joysistvi.recordingapp.model.Artist;
 import com.joysistvi.recordingapp.service.ArtistService;
+import com.joysistvi.recordingapp.service.AlbumService;
+import com.joysistvi.recordingapp.service.UserService;
 
 import java.util.List;
 import java.util.Scanner;
@@ -11,15 +12,27 @@ public class ArtistView {
 
     private final ArtistService artistService;
     private final Scanner scanner = new Scanner(System.in);
-    //temp
     private final AlbumView albumView;
+    private final UserView userView;
 
     public ArtistView(
             ArtistService artistService,
-            AlbumView albumView) {
+            AlbumService albumService,
+            UserService userService) {
 
         this.artistService = artistService;
-        this.albumView = albumView;
+
+        // Share one Scanner across all console views.
+        this.albumView = new AlbumView(
+                albumService,
+                artistService,
+                scanner
+        );
+
+        this.userView = new UserView(
+                userService,
+                scanner
+        );
     }
 
     public void displayAllArtists() {
@@ -367,7 +380,6 @@ public class ArtistView {
         }
     }
 
-
     public void promptSearchArtists() {
 
         while (true) {
@@ -537,6 +549,7 @@ public class ArtistView {
             System.out.println("Invalid choice. Please enter Y, N, or 0.");
         }
     }
+
     public void run() {
 
         while (true) {
@@ -546,6 +559,7 @@ public class ArtistView {
             System.out.println("================================");
             System.out.println("1. Artist Management");
             System.out.println("2. Album Management");
+            System.out.println("3. User Management");
             System.out.println("0. Exit Application");
             System.out.println("================================");
             System.out.print("Enter your choice: ");
@@ -560,6 +574,10 @@ public class ArtistView {
 
                 case "2":
                     albumView.run();
+                    break;
+
+                case "3":
+                    userView.run();
                     break;
 
                 case "0":

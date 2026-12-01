@@ -1,4 +1,3 @@
-
 package com.joysistvi.recordingapp.view;
 
 import com.joysistvi.recordingapp.model.Album;
@@ -14,14 +13,16 @@ public class AlbumView {
     private final AlbumService albumService;
     private final ArtistService artistService;
 
-    private final Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
 
     public AlbumView(
             AlbumService albumService,
-            ArtistService artistService) {
+            ArtistService artistService,
+            Scanner scanner) {
 
         this.albumService = albumService;
         this.artistService = artistService;
+        this.scanner = scanner;
     }
 
 
@@ -603,6 +604,7 @@ public class AlbumView {
             );
         }
     }
+
     public void promptSearchAlbums() {
 
         while (true) {
@@ -671,6 +673,7 @@ public class AlbumView {
             }
         }
     }
+
     public void run() {
 
         while (true) {

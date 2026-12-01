@@ -6,14 +6,17 @@ import com.joysistvi.recordingapp.repository.ArtistRepository;
 import com.joysistvi.recordingapp.repository.ArtistRepositoryImpl;
 import com.joysistvi.recordingapp.repository.AlbumRepository;
 import com.joysistvi.recordingapp.repository.AlbumRepositoryImpl;
+import com.joysistvi.recordingapp.repository.UserRepository;
+import com.joysistvi.recordingapp.repository.UserRepositoryImpl;
 
 import com.joysistvi.recordingapp.service.ArtistService;
 import com.joysistvi.recordingapp.service.ArtistServiceImpl;
 import com.joysistvi.recordingapp.service.AlbumService;
 import com.joysistvi.recordingapp.service.AlbumServiceImpl;
+import com.joysistvi.recordingapp.service.UserService;
+import com.joysistvi.recordingapp.service.UserServiceImpl;
 
 import com.joysistvi.recordingapp.view.ArtistView;
-import com.joysistvi.recordingapp.view.AlbumView;
 
 public class App {
 
@@ -29,6 +32,9 @@ public class App {
         AlbumRepository albumRepository =
                 new AlbumRepositoryImpl(dbConnection);
 
+        UserRepository userRepository =
+                new UserRepositoryImpl(dbConnection);
+
         // Service layer
         ArtistService artistService =
                 new ArtistServiceImpl(artistRepository);
@@ -39,17 +45,16 @@ public class App {
                         artistRepository
                 );
 
-        // Presentation layer
-        AlbumView albumView =
-                new AlbumView(
-                        albumService,
-                        artistService
-                );
+        UserService userService =
+                new UserServiceImpl(userRepository);
 
+        // Presentation layer
+        // ArtistView coordinates the main menu and its child views.
         ArtistView artistView =
                 new ArtistView(
                         artistService,
-                        albumView
+                        albumService,
+                        userService
                 );
 
         // Launch application
