@@ -29,13 +29,7 @@ public class App {
 
         System.out.println("=== RECORDING STUDIO APP ===");
 
-        // Test Read
-        artistView.displayAllArtists();
-
-        // Test Create
-        artistView.promptCreateArtist();
-
-        // Verify Create
-        artistView.displayAllArtists();
+        // Start Artist Management
+        artistView.run();
     }
 }
