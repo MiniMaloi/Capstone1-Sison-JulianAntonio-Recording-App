@@ -34,6 +34,9 @@ public class UserServiceImpl implements UserService {
     public User getUserById(int id) {
 
         if (id <= 0) {
+            System.out.println(
+                    "Validation Error: User ID is required.\n"
+            );
             return null;
         }
 
@@ -49,6 +52,9 @@ public class UserServiceImpl implements UserService {
 
         // Validate username
         if (!isValidUsername(username)) {
+            System.out.println(
+                    "Validation Error: Username is not valid or empty. Try again.\n"
+            );
             return false;
         }
 
@@ -56,11 +62,17 @@ public class UserServiceImpl implements UserService {
         if (password == null
                 || password.trim().isEmpty()
                 || password.length() < 6) {
+            System.out.println(
+                    "Validation Error: Password must have at least 6 characters. Try again.\n"
+            );
             return false;
         }
 
         // Validate email
         if (!isValidEmail(email)) {
+            System.out.println(
+                    "Validation Error: Invalid email format. Try again.\n"
+            );
             return false;
         }
 
@@ -69,11 +81,17 @@ public class UserServiceImpl implements UserService {
 
         // Check duplicate username
         if (userRepository.findByUsername(cleanUsername) != null) {
+            System.out.println(
+                    "Validation Error: Username is already taken. Try again."
+            );
             return false;
         }
 
         // Check duplicate email
         if (userRepository.findByEmail(cleanEmail) != null) {
+            System.out.println(
+                    "Validation Error: Email is already taken. Try again."
+            );
             return false;
         }
 
@@ -101,6 +119,9 @@ public class UserServiceImpl implements UserService {
                 || username.trim().isEmpty()
                 || password == null
                 || password.trim().isEmpty()) {
+            System.out.println(
+                    "Login Error: Incorrect Username/Password. Try again."
+            );
             return null;
         }
 
@@ -109,12 +130,18 @@ public class UserServiceImpl implements UserService {
                 userRepository.findByUsername(username.trim());
 
         if (user == null || user.isArchived()) {
+            System.out.println(
+                    "Invalid Input: Blank user or user is archived. Try again."
+            );
             return null;
         }
 
         String storedHash = user.getPasswordHash();
 
         if (storedHash == null || storedHash.trim().isEmpty()) {
+            System.out.println(
+                    "Invalid Input: Password cannot be empty. Try again."
+            );
             return null;
         }
 
@@ -126,11 +153,11 @@ public class UserServiceImpl implements UserService {
             }
 
         } catch (IllegalArgumentException e) {
-
-            // Reject passwords stored in an invalid hash format.
+            System.out.println(
+                    "Invalid Input: Invalid hash format. Try again."
+            );
             return null;
         }
-
         return null;
     }
 
@@ -143,12 +170,16 @@ public class UserServiceImpl implements UserService {
 
         if (id <= 0 || !isValidUsername(username)
                 || !isValidEmail(email)) {
+            System.out.println("validation Error: Invalid input, please try again.");
             return false;
         }
 
         User currentUser = userRepository.findById(id);
 
         if (currentUser == null || currentUser.isArchived()) {
+            System.out.println(
+                    "Invalid Input: Blank user or user is archived. Try again."
+            );
             return false;
         }
 
@@ -161,6 +192,9 @@ public class UserServiceImpl implements UserService {
 
         if (existingUsername != null
                 && existingUsername.getId() != id) {
+            System.out.println(
+                    "Validation Error: Username is already taken. Try again."
+            );
             return false;
         }
 
@@ -170,6 +204,9 @@ public class UserServiceImpl implements UserService {
 
         if (existingEmail != null
                 && existingEmail.getId() != id) {
+            System.out.println(
+                    "Validation Error: Email is already taken. Try again."
+            );
             return false;
         }
 
@@ -185,12 +222,18 @@ public class UserServiceImpl implements UserService {
     public boolean deleteUser(int id) {
 
         if (id <= 0) {
+            System.out.println(
+                    "Validation Error: Invalid User ID. Try again."
+            );
             return false;
         }
 
         User user = userRepository.findById(id);
 
         if (user == null || user.isArchived()) {
+            System.out.println(
+                    "Validation Error: Username is required"
+            );
             return false;
         }
 
@@ -202,6 +245,9 @@ public class UserServiceImpl implements UserService {
     public boolean archiveUser(int id) {
 
         if (id <= 0) {
+            System.out.println(
+                    "Validation Error: Invalid User ID. Try again."
+            );
             return false;
         }
 
@@ -213,6 +259,9 @@ public class UserServiceImpl implements UserService {
     public boolean restoreUser(int id) {
 
         if (id <= 0) {
+            System.out.println(
+                    "Validation Error: Invalid User ID. Try again."
+            );
             return false;
         }
 
