@@ -5,6 +5,7 @@ import com.joysistvi.recordingapp.service.ArtistService;
 import com.joysistvi.recordingapp.service.AlbumService;
 import com.joysistvi.recordingapp.service.UserService;
 import com.joysistvi.recordingapp.service.SongService;
+import com.joysistvi.recordingapp.service.PlaylistService;
 
 import java.util.List;
 import java.util.Scanner;
@@ -13,15 +14,18 @@ public class ArtistView {
 
     private final ArtistService artistService;
     private final Scanner scanner = new Scanner(System.in);
+
     private final AlbumView albumView;
     private final UserView userView;
     private final SongView songView;
+    private final PlaylistView playlistView;
 
     public ArtistView(
             ArtistService artistService,
             AlbumService albumService,
             UserService userService,
-            SongService songService) {
+            SongService songService,
+            PlaylistService playlistService) {
 
         this.artistService = artistService;
 
@@ -39,6 +43,11 @@ public class ArtistView {
         this.songView = new SongView(
                 songService,
                 albumService,
+                scanner
+        );
+
+        this.playlistView = new PlaylistView(
+                playlistService,
                 scanner
         );
     }
@@ -561,7 +570,6 @@ public class ArtistView {
     public void run() {
 
         while (true) {
-
             System.out.println("\n================================");
             System.out.println("       RECORDING STUDIO APP");
             System.out.println("================================");
@@ -569,6 +577,7 @@ public class ArtistView {
             System.out.println("2. Album Management");
             System.out.println("3. User Management");
             System.out.println("4. Song Management");
+            System.out.println("5. Playlist Management");
             System.out.println("0. Exit Application");
             System.out.println("================================");
             System.out.print("Enter your choice: ");
@@ -591,6 +600,10 @@ public class ArtistView {
 
                 case "4":
                     songView.handleMenu();
+                    break;
+
+                case "5":
+                    playlistView.handleMenu();
                     break;
 
                 case "0":

@@ -115,7 +115,7 @@ public class SongView {
         for (Song song : songs) {
 
             System.out.printf(
-                    "%-5d %-25s %-15s %-10s %-25s%n",
+                    "%-5d %-25.25s %-15.15s %-10.10s %-25.25s%n",
                     song.getId(),
                     song.getTitle(),
                     song.getGenre(),
@@ -150,7 +150,7 @@ public class SongView {
         for (Song song : songs) {
 
             System.out.printf(
-                    "%-5d %-25s %-15s %-10s %-25s%n",
+                    "%-5d %-25.25s %-15.15s %-10.10s %-25.25s%n",
                     song.getId(),
                     song.getTitle(),
                     song.getGenre(),
@@ -177,7 +177,7 @@ public class SongView {
 
         for (Album album : albums) {
             System.out.printf(
-                    "%-5d %-30s %-10d%n",
+                    "%-5d %-30.30s %-10d%n",
                     album.getId(),
                     album.getName(),
                     album.getYear()
@@ -252,6 +252,20 @@ public class SongView {
             return;
         }
 
+        boolean songFound = false;
+
+        for (Song song : songService.getAllActiveSongs()) {
+            if (song.getId() == songId) {
+                songFound = true;
+                break;
+            }
+        }
+
+        if (!songFound) {
+            System.out.println("Song not found. Please enter a valid active Song ID.");
+            return;
+        }
+
         List<Album> albums = albumService.getAllActiveAlbums();
 
         if (albums.isEmpty()) {
@@ -264,7 +278,7 @@ public class SongView {
 
         for (Album album : albums) {
             System.out.printf(
-                    "%-5d %-30s %-10d%n",
+                    "%-5d %-30.30s %-10d%n",
                     album.getId(),
                     album.getName(),
                     album.getYear()
@@ -282,20 +296,6 @@ public class SongView {
             albumId = Integer.parseInt(albumInput.trim());
         } catch (NumberFormatException e) {
             System.out.println("Invalid Album ID.");
-            return;
-        }
-
-        boolean songFound = false;
-
-        for (Song song : songService.getAllActiveSongs()) {
-            if (song.getId() == songId) {
-                songFound = true;
-                break;
-            }
-        }
-
-        if (!songFound) {
-            System.out.println("Song not found. Please enter a valid active Song ID.");
             return;
         }
 
@@ -473,7 +473,7 @@ public class SongView {
 
         for (Song song : songs) {
             System.out.printf(
-                    "%-5d %-25s %-15s %-10s %-25s%n",
+                    "%-5d %-25.25s %-15.15s %-10.10s %-25.25s%n",
                     song.getId(),
                     song.getTitle(),
                     song.getGenre(),
