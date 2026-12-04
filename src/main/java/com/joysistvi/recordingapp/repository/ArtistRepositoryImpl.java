@@ -51,26 +51,6 @@ public class ArtistRepositoryImpl implements ArtistRepository {
         return artists;
     }
 
-    @Override
-    public int save(Artist artist) {
-
-        String sql = "INSERT INTO artists (name) VALUES (?)";
-
-        try (Connection connection = dbConnection.getConnection();
-             PreparedStatement preparedStatement =
-                     connection.prepareStatement(sql)) {
-
-            preparedStatement.setString(1, artist.getName());
-
-            return preparedStatement.executeUpdate();
-
-        } catch (SQLException e) {
-            System.out.println("Create Artist Error: "
-                    + e.getMessage());
-            return 0;
-        }
-    }
-
 
     @Override
     public List<Artist> findAllArchived() {
@@ -105,6 +85,26 @@ public class ArtistRepositoryImpl implements ArtistRepository {
         }
 
         return artists;
+    }
+
+    @Override
+    public int save(Artist artist) {
+
+        String sql = "INSERT INTO artists (name) VALUES (?)";
+
+        try (Connection connection = dbConnection.getConnection();
+             PreparedStatement preparedStatement =
+                     connection.prepareStatement(sql)) {
+
+            preparedStatement.setString(1, artist.getName());
+
+            return preparedStatement.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println("Create Artist Error: "
+                    + e.getMessage());
+            return 0;
+        }
     }
 
 
@@ -230,5 +230,4 @@ public class ArtistRepositoryImpl implements ArtistRepository {
 
         return artists;
     }
-
 }

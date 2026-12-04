@@ -16,16 +16,21 @@ import com.joysistvi.recordingapp.service.AlbumServiceImpl;
 import com.joysistvi.recordingapp.service.UserService;
 import com.joysistvi.recordingapp.service.UserServiceImpl;
 
+import com.joysistvi.recordingapp.repository.SongRepositoryImpl;
+import com.joysistvi.recordingapp.repository.SongRepository;
+import com.joysistvi.recordingapp.service.SongService;
+import com.joysistvi.recordingapp.service.SongServiceImpl;
+
 import com.joysistvi.recordingapp.view.ArtistView;
 
 public class App {
 
     public static void main(String[] args) {
 
-        // Database configuration
+        // DBConfig
         DbConnection dbConnection = new DbConnection();
 
-        // Repository layer
+        // Repo layer
         ArtistRepository artistRepository =
                 new ArtistRepositoryImpl(dbConnection);
 
@@ -34,6 +39,9 @@ public class App {
 
         UserRepository userRepository =
                 new UserRepositoryImpl(dbConnection);
+
+        SongRepository songRepository =
+                new SongRepositoryImpl(dbConnection);
 
         // Service layer
         ArtistService artistService =
@@ -48,16 +56,23 @@ public class App {
         UserService userService =
                 new UserServiceImpl(userRepository);
 
-        // Presentation layer
+        SongService songService =
+                new SongServiceImpl(
+                        songRepository,
+                        albumRepository
+                );
+
+        // Present layer
         // ArtistView coordinates the main menu and its child views.
         ArtistView artistView =
                 new ArtistView(
                         artistService,
                         albumService,
-                        userService
+                        userService,
+                        songService
                 );
 
-        // Launch application
+        // App run
         artistView.run();
     }
 }
