@@ -59,7 +59,6 @@ public class ArtistView {
 
             if (name.trim().equals("0")) {
                 System.out.println("Returning to Artist Management...");
-                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -130,7 +129,6 @@ public class ArtistView {
 
             if (id == null) {
                 System.out.println("Returning to Artist Management...");
-                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -323,7 +321,6 @@ public class ArtistView {
 
             if (id == null) {
                 System.out.println("Returning to Artist Management...");
-                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -376,7 +373,6 @@ public class ArtistView {
 
             if (keyword.trim().equals("0")) {
                 System.out.println("Returning to Artist Management...");
-                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -418,8 +414,6 @@ public class ArtistView {
 
         return null;
     }
-
-    //public void run() {
 
     public void handleMenu() {
 
