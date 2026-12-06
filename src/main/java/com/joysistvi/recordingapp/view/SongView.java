@@ -24,32 +24,22 @@ public class SongView {
         this.scanner = scanner;
     }
 
+
     public void handleMenu() {
 
         while (true) {
 
             System.out.println("\n===== SONG MANAGEMENT =====");
-            System.out.println("1. Display All Songs");
-            System.out.println("2. Display Archived Songs");
-            System.out.println("3. Add Song");
-            System.out.println("4. Update Song");
-            System.out.println("5. Delete Song");
-            System.out.println("6. Archive Song");
-            System.out.println("7. Restore Song");
-            System.out.println("8. Search Song");
+            System.out.println("1. View Active Songs");
+            System.out.println("2. Create Song");
+            System.out.println("3. Update Song");
+            System.out.println("4. Search Songs");
+            System.out.println("5. Archive Song");
+            System.out.println("6. Restore Song");
+            System.out.println("7. Delete Song");
             System.out.println("0. Back");
-            System.out.print("Enter your choice: ");
 
-            String input = scanner.nextLine();
-
-            int choice;
-
-            try {
-                choice = Integer.parseInt(input.trim());
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                continue;
-            }
+            int choice = promptForInt("Choose an option: ");
 
             switch (choice) {
 
@@ -58,38 +48,56 @@ public class SongView {
                     break;
 
                 case 2:
-                    displayArchivedSongs();
-                    break;
-
-                case 3:
                     addSong();
                     break;
 
-                case 4:
+                case 3:
                     updateSong();
                     break;
 
-                case 5:
-                    deleteSong();
-                    break;
-
-                case 6:
-                    archiveSong();
-                    break;
-
-                case 7:
-                    restoreSong();
-                    break;
-
-                case 8:
+                case 4:
                     searchSong();
                     break;
 
+                case 5:
+                    archiveSong();
+                    break;
+
+                case 6:
+                    restoreSong();
+                    break;
+
+                case 7:
+                    deleteSong();
+                    break;
+
                 case 0:
+                    System.out.println("Returning to Dashboard...");
                     return;
 
                 default:
-                    System.out.println("Invalid choice. Please try again.");
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
+    }
+
+    private int promptForInt(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            String input = scanner.nextLine().trim();
+
+            try {
+
+                return Integer.parseInt(input);
+
+            } catch (NumberFormatException e) {
+
+                System.out.println(
+                        "Invalid input. Please enter a number."
+                );
             }
         }
     }

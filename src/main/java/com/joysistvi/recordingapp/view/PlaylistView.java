@@ -35,17 +35,7 @@ public class PlaylistView {
             System.out.println("0. Back");
             System.out.println("=========================================");
 
-            System.out.print("Enter your choice: ");
-            String input = scanner.nextLine().trim();
-
-            int choice;
-
-            try {
-                choice = Integer.parseInt(input);
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                continue;
-            }
+            int choice = promptForInt("Enter your choice: ");
 
             switch (choice) {
 
@@ -84,6 +74,19 @@ public class PlaylistView {
 
                 default:
                     System.out.println("Invalid choice. Please try again.");
+            }
+        }
+    }
+
+    private int promptForInt(String message) {
+        while (true) {
+            System.out.print(message);
+            String input = scanner.nextLine().trim();
+
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
             }
         }
     }
