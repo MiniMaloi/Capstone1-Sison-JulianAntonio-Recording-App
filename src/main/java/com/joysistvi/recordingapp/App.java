@@ -27,8 +27,17 @@ import com.joysistvi.recordingapp.service.SongServiceImpl;
 import com.joysistvi.recordingapp.service.PlaylistService;
 import com.joysistvi.recordingapp.service.PlaylistServiceImpl;
 
-// View imports
+//User
+import com.joysistvi.recordingapp.model.User;
+
+//View imports
 import com.joysistvi.recordingapp.view.ArtistView;
+import com.joysistvi.recordingapp.view.AlbumView;
+import com.joysistvi.recordingapp.view.SongView;
+import com.joysistvi.recordingapp.view.UserView;
+import com.joysistvi.recordingapp.view.PlaylistView;
+
+import java.util.Scanner;
 
 public class App {
 
@@ -79,17 +88,260 @@ public class App {
                 );
 
         // Presentation layer
-        // ArtistView coordinates the main menu and its child views.
+        Scanner scanner = new Scanner(System.in);
+
         ArtistView artistView =
-                new ArtistView(
-                        artistService,
+                new ArtistView(artistService, scanner);
+
+        AlbumView albumView =
+                new AlbumView(
                         albumService,
-                        userService,
-                        songService,
-                        playlistService
+                        artistService,
+                        scanner
                 );
 
-        // Run application
-        artistView.run();
+        SongView songView =
+                new SongView(
+                        songService,
+                        albumService,
+                        scanner
+                );
+
+        UserView userView =
+                new UserView(
+                        userService,
+                        scanner
+                );
+
+        PlaylistView playlistView =
+                new PlaylistView(
+                        playlistService,
+                        scanner
+                );
+
+        // Application flow
+        while (true) {
+
+            // Authenticate user
+            User currentUser = showAuthMenuAndAuthenticate(
+                    userService,
+                    scanner
+            );
+
+            // Exit application if user selects 0
+            if (currentUser == null) {
+
+                System.out.println("\nThank you for using Recording Studio!");
+                break;
+            }
+
+            // Open dashboard after successful authentication
+            dashboard(
+                    currentUser,
+                    scanner,
+                    songView,
+                    artistView,
+                    albumView,
+                    userView,
+                    playlistView
+            );
+        }
+    }
+
+    private static User showAuthMenuAndAuthenticate(
+            UserService userService,
+            Scanner scanner) {
+
+        while (true) {
+
+            System.out.println("\n========== RECORDING STUDIO ==========");
+            System.out.println("1. Register");
+            System.out.println("2. Login");
+            System.out.println("0. Exit");
+
+            System.out.print("Choose an option: ");
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+
+                case "1": {
+
+                    System.out.println("\n=== REGISTRATION ===");
+
+                    System.out.print("Enter Username (0 to cancel): ");
+                    String username = scanner.nextLine();
+
+                    if (username.trim().equals("0")) {
+                        break;
+                    }
+
+                    System.out.print("Enter Password (0 to cancel): ");
+                    String password = scanner.nextLine();
+
+                    if (password.equals("0")) {
+                        break;
+                    }
+
+                    System.out.print("Enter Email (0 to cancel): ");
+                    String email = scanner.nextLine();
+
+                    if (email.trim().equals("0")) {
+                        break;
+                    }
+
+                    boolean registered = userService.createUser(
+                            username,
+                            password,
+                            email
+                    );
+
+                    if (registered) {
+                        System.out.println(
+                                "Registration successful! You may now log in."
+                        );
+                    } else {
+                        System.out.println(
+                                "Registration failed. Check your inputs "
+                                        + "or existing account details."
+                        );
+                    }
+
+                    break;
+                }
+
+                case "2": {
+
+                    System.out.println("\n=== LOGIN ===");
+
+                    System.out.print("Enter Username (0 to cancel): ");
+                    String username = scanner.nextLine();
+
+                    if (username.trim().equals("0")) {
+                        break;
+                    }
+
+                    System.out.print("Enter Password (0 to cancel): ");
+                    String password = scanner.nextLine();
+
+                    if (password.equals("0")) {
+                        break;
+                    }
+
+                    User user = userService.loginUser(
+                            username,
+                            password
+                    );
+
+                    if (user == null) {
+
+                        System.out.println(
+                                "Login failed. Invalid credentials "
+                                        + "or account unavailable."
+                        );
+
+                        break;
+                    }
+
+                    if (!"ADMIN".equalsIgnoreCase(user.getRole())
+                            && !"USER".equalsIgnoreCase(user.getRole())) {
+
+                        System.out.println(
+                                "Login denied. Unsupported account role."
+                        );
+
+                        break;
+                    }
+
+                    System.out.println("\nLogin successful!");
+                    System.out.println("Welcome, " + user.getUsername());
+                    System.out.println("Role: " + user.getRole());
+
+                    return user;
+                }
+
+                case "0":
+                    return null;
+
+                default:
+                    System.out.println(
+                            "Invalid option. Please choose again."
+                    );
+            }
+        }
+    }
+
+    private static void dashboard(
+            User currentUser,
+            Scanner scanner,
+            SongView songView,
+            ArtistView artistView,
+            AlbumView albumView,
+            UserView userView,
+            PlaylistView playlistView) {
+
+        while (true) {
+
+            System.out.println("\n========== RECORDING STUDIO DASHBOARD ==========");
+            System.out.println("Logged in as: " + currentUser.getUsername());
+            System.out.println("Role: " + currentUser.getRole());
+
+            System.out.println("\n1. Song Management");
+            System.out.println("2. Artist Management");
+            System.out.println("3. Album Management");
+
+            if ("ADMIN".equalsIgnoreCase(currentUser.getRole())) {
+                System.out.println("4. User Management");
+            }
+
+            System.out.println("5. Playlist Management");
+            System.out.println("0. Logout");
+
+            System.out.print("\nChoose an option: ");
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+
+                case "1":
+                    songView.handleMenu();
+                    break;
+
+                case "2":
+                    artistView.handleMenu();
+                    break;
+
+                case "3":
+                    albumView.handleMenu();
+                    break;
+
+                case "4":
+
+                    if ("ADMIN".equalsIgnoreCase(currentUser.getRole())) {
+
+                        userView.setCurrentUser(currentUser);
+                        userView.handleMenu();
+
+                    } else {
+
+                        System.out.println(
+                                "Access denied. Administrator privileges required."
+                        );
+                    }
+
+                    break;
+
+                case "5":
+                    playlistView.handleMenu();
+                    break;
+
+                case "0":
+                    System.out.println("\nLogging out...");
+                    return;
+
+                default:
+                    System.out.println(
+                            "Invalid option. Please choose again."
+                    );
+            }
+        }
     }
 }

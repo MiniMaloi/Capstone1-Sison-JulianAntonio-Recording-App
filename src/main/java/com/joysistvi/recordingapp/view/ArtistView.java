@@ -2,10 +2,6 @@ package com.joysistvi.recordingapp.view;
 
 import com.joysistvi.recordingapp.model.Artist;
 import com.joysistvi.recordingapp.service.ArtistService;
-import com.joysistvi.recordingapp.service.AlbumService;
-import com.joysistvi.recordingapp.service.UserService;
-import com.joysistvi.recordingapp.service.SongService;
-import com.joysistvi.recordingapp.service.PlaylistService;
 
 import java.util.List;
 import java.util.Scanner;
@@ -13,43 +9,14 @@ import java.util.Scanner;
 public class ArtistView {
 
     private final ArtistService artistService;
-    private final Scanner scanner = new Scanner(System.in);
-
-    private final AlbumView albumView;
-    private final UserView userView;
-    private final SongView songView;
-    private final PlaylistView playlistView;
+    private final Scanner scanner;
 
     public ArtistView(
             ArtistService artistService,
-            AlbumService albumService,
-            UserService userService,
-            SongService songService,
-            PlaylistService playlistService) {
+            Scanner scanner) {
 
         this.artistService = artistService;
-
-        this.albumView = new AlbumView(
-                albumService,
-                artistService,
-                scanner
-        );
-
-        this.userView = new UserView(
-                userService,
-                scanner
-        );
-
-        this.songView = new SongView(
-                songService,
-                albumService,
-                scanner
-        );
-
-        this.playlistView = new PlaylistView(
-                playlistService,
-                scanner
-        );
+        this.scanner = scanner;
     }
 
     public void displayAllArtists() {
@@ -91,8 +58,8 @@ public class ArtistView {
             String name = scanner.nextLine();
 
             if (name.trim().equals("0")) {
-                //System.out.println("Returning to Artist Management...");
-                System.out.println("Returning to Main Menu...");
+                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -162,8 +129,8 @@ public class ArtistView {
             );
 
             if (id == null) {
-                //System.out.println("Returning to Artist Management...");
-                System.out.println("Returning to Main Menu...");
+                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -227,8 +194,8 @@ public class ArtistView {
             );
 
             if (id == null) {
-                //System.out.println("Returning to Artist Management...");
-                System.out.println("Returning to Main Menu...");
+                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -249,8 +216,8 @@ public class ArtistView {
             String newName = scanner.nextLine();
 
             if (newName.trim().equals("0")) {
-                //System.out.println("Returning to Artist Management...");
-                System.out.println("Returning to Main Menu...");
+                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -295,8 +262,8 @@ public class ArtistView {
             );
 
             if (id == null) {
-                //System.out.println("Returning to Artist Management...");
-                System.out.println("Returning to Main Menu...");
+                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -355,8 +322,8 @@ public class ArtistView {
             );
 
             if (id == null) {
-                //System.out.println("Returning to Artist Management...");
-                System.out.println("Returning to Main Menu...");
+                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -408,8 +375,8 @@ public class ArtistView {
             String keyword = scanner.nextLine();
 
             if (keyword.trim().equals("0")) {
-                //System.out.println("Returning to Artist Management...");
-                System.out.println("Returning to Main Menu...");
+                System.out.println("Returning to Artist Management...");
+                //System.out.println("Returning to Main Menu...");
                 return;
             }
 
@@ -453,69 +420,78 @@ public class ArtistView {
     }
 
     //public void run() {
-    private void runArtistManagement(){
 
-        boolean running = true;
+    public void handleMenu() {
 
-        while (running) {
+        while (true) {
 
             System.out.println("\n=== ARTIST MANAGEMENT ===");
             System.out.println("1. View Active Artists");
             System.out.println("2. Create Artist");
             System.out.println("3. Update Artist");
-            System.out.println("4. Delete Artist");
+            System.out.println("4. Search Artists");
             System.out.println("5. Archive Artist");
-            System.out.println("6. View Archived Artists");
-            System.out.println("7. Restore Artist");
-            System.out.println("8. Search Artists");
-            System.out.println("0. Exit");
+            System.out.println("6. Restore Artist");
+            System.out.println("7. Delete Artist");
+            System.out.println("0. Back");
 
-            System.out.print("\nChoose an option: ");
-
-            String choice = scanner.nextLine().trim();
+            int choice = promptForInt("Choose an option: ");
 
             switch (choice) {
 
-                case "1":
+                case 1:
                     displayAllArtists();
                     break;
 
-                case "2":
+                case 2:
                     promptCreateArtist();
                     break;
 
-                case "3":
+                case 3:
                     promptUpdateArtist();
                     break;
 
-                case "4":
-                    promptDeleteArtist();
-                    break;
-
-                case "5":
-                    promptArchiveArtist();
-                    break;
-
-                case "6":
-                    displayArchivedArtists();
-                    break;
-
-                case "7":
-                    promptRestoreArtist();
-                    break;
-
-                case "8":
+                case 4:
                     promptSearchArtists();
                     break;
 
-                case "0":
-                    running = false;
-                    //System.out.println("Exiting Artist Management...");
-                    System.out.println("Returning to Main Menu...");
+                case 5:
+                    promptArchiveArtist();
                     break;
+
+                case 6:
+                    promptRestoreArtist();
+                    break;
+
+                case 7:
+                    promptDeleteArtist();
+                    break;
+
+                case 0:
+                    System.out.println("Returning to Dashboard...");
+                    return;
 
                 default:
                     System.out.println("Invalid option. Please try again.");
+            }
+        }
+    }
+
+    private int promptForInt(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            String input = scanner.nextLine().trim();
+
+            try {
+                return Integer.parseInt(input);
+
+            } catch (NumberFormatException e) {
+                System.out.println(
+                        "Invalid input. Please enter a number."
+                );
             }
         }
     }
@@ -567,7 +543,7 @@ public class ArtistView {
         }
     }
 
-    public void run() {
+/*    public void run() {
 
         while (true) {
             System.out.println("\n================================");
@@ -614,5 +590,5 @@ public class ArtistView {
                     System.out.println("Invalid choice. Please try again.");
             }
         }
-    }
+    }*/
 }

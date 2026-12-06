@@ -10,6 +10,7 @@ public class UserView {
 
     private final UserService userService;
     private final Scanner scanner;
+    private User currentUser;
 
     public UserView(
             UserService userService,
@@ -19,44 +20,90 @@ public class UserView {
         this.scanner = scanner;
     }
 
-    public void run() {
+
+    public void handleMenu() {
+
+        // Only administrators can manage user accounts
+        if (currentUser == null
+                || !"ADMIN".equalsIgnoreCase(currentUser.getRole())) {
+
+            System.out.println("Access denied. Administrator privileges required.");
+            return;
+        }
 
         while (true) {
 
-            System.out.println("\n================================");
-            System.out.println("        USER MANAGEMENT");
-            System.out.println("================================");
-            System.out.println("1. Register Account");
-            System.out.println("2. Login");
-            System.out.println("0. Back to Main Menu");
-            System.out.println("================================");
-            System.out.print("Enter your choice: ");
+            System.out.println("\n========== USER MANAGEMENT ==========");
+            System.out.println("1. View Active Users");
+            System.out.println("2. Register User");
+            System.out.println("3. Update User");
+            System.out.println("4. Search Users");
+            System.out.println("5. Archive User");
+            System.out.println("6. Restore User");
+            System.out.println("7. Delete User");
+            System.out.println("0. Back");
 
-            String choice = scanner.nextLine().trim();
+            int choice = promptForInt("Choose an option: ");
 
             switch (choice) {
 
-                case "1":
+                case 1:
+                    displayActiveUsers();
+                    break;
+
+                case 2:
                     promptRegisterUser();
                     break;
 
-                case "2":
-                    promptLoginUser();
+                case 3:
+                    promptUpdateUser();
                     break;
 
-                case "0":
-                    System.out.println(
-                            "Returning to Main Menu..."
-                    );
+                case 4:
+                    promptSearchUsers();
+                    break;
+
+                case 5:
+                    promptArchiveUser(currentUser);
+                    break;
+
+                case 6:
+                    promptRestoreUser();
+                    break;
+
+                case 7:
+                    promptDeleteUser(currentUser);
+                    break;
+
+                case 0:
+                    System.out.println("Returning to Dashboard...");
                     return;
 
                 default:
-                    System.out.println(
-                            "Invalid choice. Please select from 0 to 2."
-                    );
+                    System.out.println("Invalid option. Please try again.");
             }
         }
     }
+
+    private int promptForInt(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            String input = scanner.nextLine().trim();
+
+            try {
+                return Integer.parseInt(input);
+
+            } catch (NumberFormatException e) {
+                System.out.println(
+                        "Invalid input. Please enter a number."
+                );
+            }
+        }
+    }
+
 
     // Register account
     private void promptRegisterUser() {
@@ -111,7 +158,7 @@ public class UserView {
         }
     }
 
-    // Login account
+/*    // Login account
     private void promptLoginUser() {
 
         while (true) {
@@ -179,9 +226,9 @@ public class UserView {
                 );
             }
         }
-    }
+    }*/
 
-    // Basic authenticated session
+/*    // Basic authenticated session
     private void showUserSession(User user) {
 
         while (true) {
@@ -219,8 +266,9 @@ public class UserView {
                     );
             }
         }
-    }
+    }*/
 
+/*
     // Administrator session
     private void showAdminSession(User admin) {
 
@@ -286,6 +334,7 @@ public class UserView {
             }
         }
     }
+*/
 
     // Display active users
     private void displayActiveUsers() {
@@ -810,5 +859,9 @@ public class UserView {
                 );
             }
         }
+    }
+
+    public void setCurrentUser(User currentUser) {
+        this.currentUser = currentUser;
     }
 }

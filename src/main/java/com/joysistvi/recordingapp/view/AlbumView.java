@@ -12,7 +12,6 @@ public class AlbumView {
 
     private final AlbumService albumService;
     private final ArtistService artistService;
-
     private final Scanner scanner;
 
     public AlbumView(
@@ -674,71 +673,77 @@ public class AlbumView {
         }
     }
 
-    public void run() {
+    public void handleMenu() {
 
         while (true) {
 
-            System.out.println("\n================================");
-            System.out.println("       ALBUM MANAGEMENT");
-            System.out.println("================================");
+            System.out.println("\n=== ALBUM MANAGEMENT ===");
             System.out.println("1. View Active Albums");
             System.out.println("2. Create Album");
             System.out.println("3. Update Album");
-            System.out.println("4. Delete Album");
+            System.out.println("4. Search Albums");
             System.out.println("5. Archive Album");
-            System.out.println("6. View Archived Albums");
-            System.out.println("7. Restore Album");
-            System.out.println("8. Search Albums");
-            System.out.println("0. Back to Main Menu");
-            System.out.println("================================");
-            System.out.print("Enter your choice: ");
+            System.out.println("6. Restore Album");
+            System.out.println("7. Delete Album");
+            System.out.println("0. Back");
 
-            String choice = scanner.nextLine().trim();
+            int choice = promptForInt("Choose an option: ");
 
             switch (choice) {
 
-                case "1":
+                case 1:
                     displayAllAlbums();
                     break;
 
-                case "2":
+                case 2:
                     promptCreateAlbum();
                     break;
 
-                case "3":
+                case 3:
                     promptUpdateAlbum();
                     break;
 
-                case "4":
-                    promptDeleteAlbum();
-                    break;
-
-                case "5":
-                    promptArchiveAlbum();
-                    break;
-
-                case "6":
-                    displayArchivedAlbums();
-                    break;
-
-                case "7":
-                    promptRestoreAlbum();
-                    break;
-
-                case "8":
+                case 4:
                     promptSearchAlbums();
                     break;
 
-                case "0":
-                    System.out.println(
-                            "Returning to Main Menu..."
-                    );
+                case 5:
+                    promptArchiveAlbum();
+                    break;
+
+                case 6:
+                    promptRestoreAlbum();
+                    break;
+
+                case 7:
+                    promptDeleteAlbum();
+                    break;
+
+                case 0:
+                    System.out.println("Returning to Dashboard...");
                     return;
 
                 default:
-                    System.out.println(
-                            "Invalid choice. Please select from 0 to 8."
-                    );
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
+    }
+
+    private int promptForInt(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            String input = scanner.nextLine().trim();
+
+            try {
+                return Integer.parseInt(input);
+
+            } catch (NumberFormatException e) {
+                System.out.println(
+                        "Invalid input. Please enter a number."
+                );
             }
         }
     }
