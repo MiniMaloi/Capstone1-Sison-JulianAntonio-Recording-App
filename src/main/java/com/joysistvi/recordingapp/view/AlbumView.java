@@ -5,6 +5,8 @@ import com.joysistvi.recordingapp.model.Artist;
 import com.joysistvi.recordingapp.service.AlbumService;
 import com.joysistvi.recordingapp.service.ArtistService;
 
+//console util
+import com.joysistvi.recordingapp.util.ConsoleUtils;
 import java.util.List;
 import java.util.Scanner;
 
@@ -42,21 +44,7 @@ public class AlbumView {
             return;
         }
 
-        System.out.printf(
-                "%-5s %-25s %-8s %-25s%n",
-                "ID", "Album Name", "Year", "Artist"
-        );
-
-        for (Album album : albums) {
-
-            System.out.printf(
-                    "%-5d %-25s %-8d %-25s%n",
-                    album.getId(),
-                    album.getName(),
-                    album.getYear(),
-                    album.getArtistName()
-            );
-        }
+        displayAlbumTable(albums);
     }
 
     public void displayArchivedAlbums() {
@@ -76,21 +64,51 @@ public class AlbumView {
             return;
         }
 
+        displayAlbumTable(albums);
+    }
+
+    private void displayAlbumTable(List<Album> albums) {
+
+        printAlbumTableBorder();
+
         System.out.printf(
-                "%-5s %-25s %-8s %-25s%n",
+                "| %-5s | %-25s | %-8s | %-25s |%n",
                 "ID", "Album Name", "Year", "Artist"
         );
+
+        printAlbumTableBorder();
 
         for (Album album : albums) {
 
             System.out.printf(
-                    "%-5d %-25s %-8d %-25s%n",
+                    "| %-5d | %-25s | %-8d | %-25s |%n",
                     album.getId(),
-                    album.getName(),
+                    truncate(album.getName(), 25),
                     album.getYear(),
-                    album.getArtistName()
+                    truncate(album.getArtistName(), 25)
             );
         }
+
+        printAlbumTableBorder();
+    }
+
+    private void printAlbumTableBorder() {
+        System.out.println(
+                "+-------+---------------------------+----------+---------------------------+"
+        );
+    }
+
+    private String truncate(String value, int maxLength) {
+
+        if (value == null) {
+            return "";
+        }
+
+        if (value.length() <= maxLength) {
+            return value;
+        }
+
+        return value.substring(0, maxLength - 3) + "...";
     }
 
     private Integer promptForActiveArtistId() {
@@ -108,15 +126,20 @@ public class AlbumView {
         }
 
         // Display artists
-        System.out.printf("%-5s %-30s%n",
+        System.out.println("+-------+--------------------------------+");
+        System.out.printf("| %-5s | %-30s |%n",
                 "ID", "Artist Name");
+        System.out.println("+-------+--------------------------------+");
 
         for (Artist artist : artists) {
-
-            System.out.printf("%-5d %-30s%n",
+            System.out.printf(
+                    "| %-5d | %-30s |%n",
                     artist.getId(),
-                    artist.getName());
+                    truncate(artist.getName(), 30)
+            );
         }
+
+        System.out.println("+-------+--------------------------------+");
 
         while (true) {
 
@@ -638,21 +661,7 @@ public class AlbumView {
 
             } else {
 
-                System.out.printf(
-                        "%-5s %-25s %-8s %-25s%n",
-                        "ID", "Album Name", "Year", "Artist"
-                );
-
-                for (Album album : albums) {
-
-                    System.out.printf(
-                            "%-5d %-25s %-8d %-25s%n",
-                            album.getId(),
-                            album.getName(),
-                            album.getYear(),
-                            album.getArtistName()
-                    );
-                }
+                displayAlbumTable(albums);
             }
 
             System.out.println(
@@ -675,6 +684,8 @@ public class AlbumView {
 
     public void handleMenu() {
 
+        ConsoleUtils.clearScreen();
+
         while (true) {
 
             System.out.println("\n=== ALBUM MANAGEMENT ===");
@@ -692,6 +703,7 @@ public class AlbumView {
             switch (choice) {
 
                 case 1:
+                    ConsoleUtils.clearScreen();
                     displayAllAlbums();
                     break;
 

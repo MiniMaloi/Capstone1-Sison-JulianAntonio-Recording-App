@@ -11,6 +11,7 @@ public class AlbumServiceImpl implements AlbumService {
 
     private final AlbumRepository albumRepository;
     private final ArtistRepository artistRepository;
+    private static final int MAX_ALBUM_NAME_LENGTH = 100;
 
     public AlbumServiceImpl(
             AlbumRepository albumRepository,
@@ -38,14 +39,14 @@ public class AlbumServiceImpl implements AlbumService {
     @Override
     public boolean createAlbum(String name, int year, int artistId) {
         // Guard Clause
-        if (name == null || name.trim().isEmpty()) {
+        if (!isValidName(name)) {
             System.out.println(
-                    "Validation Error: Album name is required."
+                    "Validation Error: Album name is required and must not exceed 100 characters."
             );
             return false;
         }
 
-        if (year < 1900 || year > 2100) {
+        if (!isValidYear(year)) {
             System.out.println(
                     "Validation Error: Release year must be between 1900 and 2100."
             );
@@ -88,9 +89,9 @@ public class AlbumServiceImpl implements AlbumService {
             return false;
         }
 
-        if (name == null || name.trim().isEmpty()) {
+        if (!isValidName(name)) {
             System.out.println(
-                    "Validation Error: Album name is required."
+                    "Validation Error: Album name is required and must not exceed 100 characters."
             );
             return false;
         }
@@ -200,5 +201,15 @@ public class AlbumServiceImpl implements AlbumService {
         }
 
         return false;
+    }
+
+    private boolean isValidName(String name) {
+        return name != null
+                && !name.trim().isEmpty()
+                && name.trim().length() <= MAX_ALBUM_NAME_LENGTH;
+    }
+
+    private boolean isValidYear(int year) {
+        return year >= 1900 && year <= 2100;
     }
 }

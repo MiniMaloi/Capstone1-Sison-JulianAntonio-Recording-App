@@ -37,6 +37,9 @@ import com.joysistvi.recordingapp.view.SongView;
 import com.joysistvi.recordingapp.view.UserView;
 import com.joysistvi.recordingapp.view.PlaylistView;
 
+//console util
+import com.joysistvi.recordingapp.util.ConsoleUtils;
+
 import java.util.Scanner;
 
 public class App {
@@ -135,6 +138,8 @@ public class App {
                 break;
             }
 
+            ConsoleUtils.clearScreen();
+
             // Open dashboard after successful authentication
             dashboard(
                     currentUser,
@@ -152,9 +157,12 @@ public class App {
             UserService userService,
             Scanner scanner) {
 
+        ConsoleUtils.clearScreen();
+
         while (true) {
 
             System.out.println("\n========== RECORDING STUDIO ==========");
+            System.out.println("\n========== By: Sison, Julian Antonio T. ==========");
             System.out.println("1. Register");
             System.out.println("2. Login");
             System.out.println("0. Exit");
@@ -252,6 +260,8 @@ public class App {
                         break;
                     }
 
+                    ConsoleUtils.clearScreen();
+
                     System.out.println("\nLogin successful!");
                     System.out.println("Welcome, " + user.getUsername());
                     System.out.println("Role: " + user.getRole());
@@ -303,25 +313,27 @@ public class App {
 
                 case "1":
                     songView.handleMenu();
+                    ConsoleUtils.clearScreen();
                     break;
 
                 case "2":
                     artistView.handleMenu();
+                    ConsoleUtils.clearScreen();
                     break;
 
                 case "3":
                     albumView.handleMenu();
+                    ConsoleUtils.clearScreen();
                     break;
 
                 case "4":
 
                     if ("ADMIN".equalsIgnoreCase(currentUser.getRole())) {
-
                         userView.setCurrentUser(currentUser);
                         userView.handleMenu();
+                        ConsoleUtils.clearScreen();
 
                     } else {
-
                         System.out.println(
                                 "Access denied. Administrator privileges required."
                         );
@@ -331,13 +343,16 @@ public class App {
 
                 case "5":
                     playlistView.handleMenu();
+                    ConsoleUtils.clearScreen();
                     break;
 
                 case "0":
+                    ConsoleUtils.clearScreen();
                     System.out.println("\nLogging out...");
                     return;
 
                 default:
+                    ConsoleUtils.clearScreen();
                     System.out.println(
                             "Invalid option. Please choose again."
                     );

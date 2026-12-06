@@ -3,6 +3,8 @@ package com.joysistvi.recordingapp.view;
 import com.joysistvi.recordingapp.model.User;
 import com.joysistvi.recordingapp.service.UserService;
 
+//console util
+import com.joysistvi.recordingapp.util.ConsoleUtils;
 import java.util.List;
 import java.util.Scanner;
 
@@ -20,7 +22,6 @@ public class UserView {
         this.scanner = scanner;
     }
 
-
     public void handleMenu() {
 
         // Only administrators can manage user accounts
@@ -30,6 +31,8 @@ public class UserView {
             System.out.println("Access denied. Administrator privileges required.");
             return;
         }
+
+        ConsoleUtils.clearScreen();
 
         while (true) {
 
@@ -48,6 +51,7 @@ public class UserView {
             switch (choice) {
 
                 case 1:
+                    ConsoleUtils.clearScreen();
                     displayActiveUsers();
                     break;
 
@@ -176,22 +180,57 @@ public class UserView {
             return;
         }
 
+        displayUserTable(users);
+    }
+
+    private void printUserTableBorder() {
+
+        System.out.println(
+                "+-------+----------------------+--------------------------------+------------+------------------------+"
+        );
+    }
+
+    private void displayUserTable(List<User> users) {
+
+        printUserTableBorder();
+
         System.out.printf(
-                "%-5s %-20s %-30s %-10s %-22s%n",
+                "| %-5s | %-20s | %-30s | %-10s | %-22s |%n",
                 "ID", "Username", "Email", "Role", "Created At"
         );
 
+        printUserTableBorder();
+
         for (User user : users) {
 
+            String createdAt = user.getCreatedAt() != null
+                    ? user.getCreatedAt().toString()
+                    : "";
+
             System.out.printf(
-                    "%-5d %-20s %-30s %-10s %-22s%n",
+                    "| %-5d | %-20s | %-30s | %-10s | %-22s |%n",
                     user.getId(),
-                    user.getUsername(),
-                    user.getEmail(),
-                    user.getRole(),
-                    user.getCreatedAt()
+                    truncate(user.getUsername(), 20),
+                    truncate(user.getEmail(), 30),
+                    truncate(user.getRole(), 10),
+                    truncate(createdAt, 22)
             );
         }
+
+        printUserTableBorder();
+    }
+
+    private String truncate(String value, int maxLength) {
+
+        if (value == null) {
+            return "";
+        }
+
+        if (value.length() <= maxLength) {
+            return value;
+        }
+
+        return value.substring(0, maxLength - 3) + "...";
     }
 
     // Update user
@@ -418,22 +457,7 @@ public class UserView {
             return;
         }
 
-        System.out.printf(
-                "%-5s %-20s %-30s %-10s %-22s%n",
-                "ID", "Username", "Email", "Role", "Created At"
-        );
-
-        for (User user : users) {
-
-            System.out.printf(
-                    "%-5d %-20s %-30s %-10s %-22s%n",
-                    user.getId(),
-                    user.getUsername(),
-                    user.getEmail(),
-                    user.getRole(),
-                    user.getCreatedAt()
-            );
-        }
+        displayUserTable(users);
     }
 
     // Archive user
@@ -646,22 +670,7 @@ public class UserView {
 
             } else {
 
-                System.out.printf(
-                        "%-5s %-20s %-30s %-10s %-22s%n",
-                        "ID", "Username", "Email", "Role", "Created At"
-                );
-
-                for (User user : users) {
-
-                    System.out.printf(
-                            "%-5d %-20s %-30s %-10s %-22s%n",
-                            user.getId(),
-                            user.getUsername(),
-                            user.getEmail(),
-                            user.getRole(),
-                            user.getCreatedAt()
-                    );
-                }
+                displayUserTable(users);
             }
 
             System.out.println(

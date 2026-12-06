@@ -131,7 +131,7 @@ public class UserServiceImpl implements UserService {
 
         if (user == null || user.isArchived()) {
             System.out.println(
-                    "Invalid Input: Blank user or user is archived. Try again."
+                    "Error: Account not found or is archived"
             );
             return null;
         }
@@ -170,7 +170,7 @@ public class UserServiceImpl implements UserService {
 
         if (id <= 0 || !isValidUsername(username)
                 || !isValidEmail(email)) {
-            System.out.println("validation Error: Invalid input, please try again.");
+            System.out.println("Validation Error: Invalid input, please try again.");
             return false;
         }
 
@@ -232,7 +232,14 @@ public class UserServiceImpl implements UserService {
 
         if (user == null || user.isArchived()) {
             System.out.println(
-                    "Validation Error: Username is required"
+                    "Validation Error: User does not exist or is archived."
+            );
+            return false;
+        }
+
+        if (isAdmin(user)) {
+            System.out.println(
+                    "Permission Error: Administrator accounts cannot be permanently deleted."
             );
             return false;
         }
@@ -247,6 +254,22 @@ public class UserServiceImpl implements UserService {
         if (id <= 0) {
             System.out.println(
                     "Validation Error: Invalid User ID. Try again."
+            );
+            return false;
+        }
+
+        User user = userRepository.findById(id);
+
+        if (user == null || user.isArchived()) {
+            System.out.println(
+                    "Validation Error: User does not exist or is already archived."
+            );
+            return false;
+        }
+
+        if (isAdmin(user)) {
+            System.out.println(
+                    "Permission Error: Administrator accounts cannot be archived."
             );
             return false;
         }
@@ -273,6 +296,9 @@ public class UserServiceImpl implements UserService {
     public List<User> searchUsers(String keyword) {
 
         if (keyword == null || keyword.trim().isEmpty()) {
+            System.out.println(
+                    "Validation Error: User search keyword is required."
+            );
             return Collections.emptyList();
         }
 
@@ -291,22 +317,48 @@ public class UserServiceImpl implements UserService {
 
     // Validate email
     private boolean isValidEmail(String email) {
-
         if (email == null || email.trim().isEmpty()) {
             return false;
         }
 
         String cleanEmail = email.trim();
 
+        if (cleanEmail.length() > 100
+                || cleanEmail.contains(" ")) {
+            return false;
+        }
+
         int atPosition = cleanEmail.indexOf('@');
         int lastAtPosition = cleanEmail.lastIndexOf('@');
-        int dotPosition = cleanEmail.lastIndexOf('.');
 
-        return cleanEmail.length() <= 100
-                && atPosition > 0
-                && atPosition == lastAtPosition
-                && dotPosition > atPosition + 1
-                && dotPosition < cleanEmail.length() - 1
-                && !cleanEmail.contains(" ");
+        if (atPosition <= 0 || atPosition != lastAtPosition) {
+            return false;
+        }
+
+        String localPart = cleanEmail.substring(0, atPosition);
+        String domainPart = cleanEmail.substring(atPosition + 1);
+
+        if (cleanEmail.contains("..")) {
+            return false;
+        }
+
+        if (localPart.startsWith(".")
+                || localPart.endsWith(".")
+                || domainPart.startsWith(".")
+                || domainPart.endsWith(".")) {
+            return false;
+        }
+
+        int dotPosition = domainPart.lastIndexOf('.');
+
+        return dotPosition > 0
+                && dotPosition < domainPart.length() - 1;
+    }
+
+    // Check whether the account has administrator privileges
+    private boolean isAdmin(User user) {
+        return user != null
+                && user.getRole() != null
+                && "ADMIN".equalsIgnoreCase(user.getRole().trim());
     }
 }

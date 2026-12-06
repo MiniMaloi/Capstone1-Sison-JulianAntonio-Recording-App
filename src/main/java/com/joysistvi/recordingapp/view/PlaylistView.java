@@ -3,8 +3,10 @@ package com.joysistvi.recordingapp.view;
 
 import com.joysistvi.recordingapp.service.PlaylistService;
 import com.joysistvi.recordingapp.model.Playlist;
-import java.util.List;
 
+//console util
+import com.joysistvi.recordingapp.util.ConsoleUtils;
+import java.util.List;
 import java.util.Scanner;
 
 public class PlaylistView {
@@ -19,6 +21,8 @@ public class PlaylistView {
 
 
     public void handleMenu() {
+
+        ConsoleUtils.clearScreen();
 
         boolean isRunning = true;
 
@@ -40,6 +44,7 @@ public class PlaylistView {
             switch (choice) {
 
                 case 1:
+                    ConsoleUtils.clearScreen();
                     displayActivePlaylists();
                     break;
 
@@ -69,7 +74,7 @@ public class PlaylistView {
 
                 case 0:
                     isRunning = false;
-                    System.out.println("Returning to Main Menu...");
+                    System.out.println("Returning to Dashboard...");
                     break;
 
                 default:
@@ -92,6 +97,7 @@ public class PlaylistView {
     }
 
     private boolean displayActivePlaylists() {
+
         List<Playlist> playlists =
                 playlistService.getAllActivePlaylists();
 
@@ -100,12 +106,24 @@ public class PlaylistView {
             return false;
         }
 
-        System.out.println("\n============================== ACTIVE PLAYLISTS ==============================");
+        System.out.println(
+                "\n============================== ACTIVE PLAYLISTS =============================="
+        );
 
-        System.out.printf("%-5s | %-30s | %-29s | %-20s%n",
-                "ID", "PLAYLIST NAME", "DATE CREATED", "OWNER");
+        displayPlaylistTable(playlists);
+        return true;
+    }
 
-        System.out.println("-------------------------------------------------------------------------------");
+    private void displayPlaylistTable(List<Playlist> playlists) {
+
+        printPlaylistTableBorder();
+
+        System.out.printf(
+                "| %-5s | %-30s | %-29s | %-20s |%n",
+                "ID", "PLAYLIST NAME", "DATE CREATED", "OWNER"
+        );
+
+        printPlaylistTableBorder();
 
         for (Playlist playlist : playlists) {
 
@@ -117,16 +135,36 @@ public class PlaylistView {
                     ? playlist.getUsername()
                     : "Unknown";
 
-            System.out.printf("%-5d | %-30.30s | %-29.29s | %-20.20s%n",
+            System.out.printf(
+                    "| %-5d | %-30s | %-29s | %-20s |%n",
                     playlist.getId(),
-                    playlist.getName(),
-                    dateCreated,
-                    username);
+                    truncate(playlist.getName(), 30),
+                    truncate(dateCreated, 29),
+                    truncate(username, 20)
+            );
         }
 
-        System.out.println("-------------------------------------------------------------------------------");
+        printPlaylistTableBorder();
+    }
 
-        return true;
+    private void printPlaylistTableBorder() {
+
+        System.out.println(
+                "+-------+--------------------------------+-------------------------------+----------------------+"
+        );
+    }
+
+    private String truncate(String value, int maxLength) {
+
+        if (value == null) {
+            return "";
+        }
+
+        if (value.length() <= maxLength) {
+            return value;
+        }
+
+        return value.substring(0, maxLength - 3) + "...";
     }
 
     private void createPlaylist() {
@@ -229,6 +267,7 @@ public class PlaylistView {
     }
 
     private void searchPlaylists() {
+
         System.out.println("\n========== SEARCH PLAYLISTS ==========");
 
         System.out.print("Enter playlist name to search: ");
@@ -247,31 +286,11 @@ public class PlaylistView {
             return;
         }
 
-        System.out.println("\n============================== SEARCH RESULTS ==============================");
+        System.out.println(
+                "\n============================== SEARCH RESULTS =============================="
+        );
 
-        System.out.printf("%-5s | %-30s | %-29s | %-20s%n",
-                "ID", "PLAYLIST NAME", "DATE CREATED", "OWNER");
-
-        System.out.println("-------------------------------------------------------------------------------");
-
-        for (Playlist playlist : playlists) {
-
-            String dateCreated = playlist.getDateCreated() != null
-                    ? playlist.getDateCreated().toString()
-                    : "N/A";
-
-            String username = playlist.getUsername() != null
-                    ? playlist.getUsername()
-                    : "Unknown";
-
-            System.out.printf("%-5d | %-30.30s | %-29.29s | %-20.20s%n",
-                    playlist.getId(),
-                    playlist.getName(),
-                    dateCreated,
-                    username);
-        }
-
-        System.out.println("-------------------------------------------------------------------------------");
+        displayPlaylistTable(playlists);
     }
 
     private void archivePlaylist() {
@@ -309,6 +328,7 @@ public class PlaylistView {
     }
 
     private boolean displayArchivedPlaylists() {
+
         List<Playlist> playlists =
                 playlistService.getAllArchivedPlaylists();
 
@@ -317,31 +337,11 @@ public class PlaylistView {
             return false;
         }
 
-        System.out.println("\n============================== ARCHIVED PLAYLISTS ==============================");
+        System.out.println(
+                "\n============================== ARCHIVED PLAYLISTS =============================="
+        );
 
-        System.out.printf("%-5s | %-30s | %-29s | %-20s%n",
-                "ID", "PLAYLIST NAME", "DATE CREATED", "OWNER");
-
-        System.out.println("-------------------------------------------------------------------------------");
-
-        for (Playlist playlist : playlists) {
-
-            String dateCreated = playlist.getDateCreated() != null
-                    ? playlist.getDateCreated().toString()
-                    : "N/A";
-
-            String username = playlist.getUsername() != null
-                    ? playlist.getUsername()
-                    : "Unknown";
-
-            System.out.printf("%-5d | %-30.30s | %-29.29s | %-20.20s%n",
-                    playlist.getId(),
-                    playlist.getName(),
-                    dateCreated,
-                    username);
-        }
-
-        System.out.println("-------------------------------------------------------------------------------");
+        displayPlaylistTable(playlists);
 
         return true;
     }

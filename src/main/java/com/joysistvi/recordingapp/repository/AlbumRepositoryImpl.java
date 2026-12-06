@@ -134,7 +134,7 @@ public class AlbumRepositoryImpl implements AlbumRepository {
 
         String sql = "UPDATE albums "
                 + "SET name = ?, year = ?, artist_id = ? "
-                + "WHERE id = ?";
+                + "WHERE id = ? AND is_archived = 0";
 
         try (Connection connection = dbConnection.getConnection();
              PreparedStatement preparedStatement =
@@ -180,8 +180,9 @@ public class AlbumRepositoryImpl implements AlbumRepository {
     @Override
     public int archiveById(int id) {
 
-        String sql = "UPDATE albums " +
-                     "SET is_archived = 1 WHERE id = ?";
+        String sql = "UPDATE albums "
+                + "SET is_archived = 1 "
+                + "WHERE id = ? AND is_archived = 0";
 
         try (Connection connection = dbConnection.getConnection();
              PreparedStatement preparedStatement =
@@ -203,8 +204,9 @@ public class AlbumRepositoryImpl implements AlbumRepository {
     @Override
     public int restoreById(int id) {
 
-        String sql = "UPDATE albums " +
-                "SET is_archived = 0 WHERE id = ?";
+        String sql = "UPDATE albums "
+                + "SET is_archived = 0 "
+                + "WHERE id = ? AND is_archived = 1";
 
         try (Connection connection = dbConnection.getConnection();
              PreparedStatement preparedStatement =

@@ -4,8 +4,10 @@ import com.joysistvi.recordingapp.service.SongService;
 import com.joysistvi.recordingapp.service.AlbumService;
 import com.joysistvi.recordingapp.model.Song;
 import com.joysistvi.recordingapp.model.Album;
-import java.util.List;
 
+//console util
+import com.joysistvi.recordingapp.util.ConsoleUtils;
+import java.util.List;
 import java.util.Scanner;
 
 public class SongView {
@@ -27,8 +29,9 @@ public class SongView {
 
     public void handleMenu() {
 
-        while (true) {
+        ConsoleUtils.clearScreen();
 
+        while (true) {
             System.out.println("\n===== SONG MANAGEMENT =====");
             System.out.println("1. View Active Songs");
             System.out.println("2. Create Song");
@@ -44,6 +47,7 @@ public class SongView {
             switch (choice) {
 
                 case 1:
+                    ConsoleUtils.clearScreen();
                     displayAllSongs();
                     break;
 
@@ -113,28 +117,61 @@ public class SongView {
 
         System.out.println("\n==================== SONG LIST ====================");
 
+        displaySongTable(songs);
+
+        return true;
+    }
+
+    private void displaySongTable(List<Song> songs) {
+
+        printSongTableBorder();
+
         System.out.printf(
-                "%-5s %-25s %-15s %-10s %-25s%n",
+                "| %-5s | %-25s | %-15s | %-10s | %-25s |%n",
                 "ID", "TITLE", "GENRE", "LENGTH", "ALBUM"
         );
 
-        System.out.println("--------------------------------------------------------------------------------");
+        printSongTableBorder();
 
         for (Song song : songs) {
 
             System.out.printf(
-                    "%-5d %-25.25s %-15.15s %-10.10s %-25.25s%n",
+                    "| %-5d | %-25s | %-15s | %-10s | %-25s |%n",
                     song.getId(),
-                    song.getTitle(),
-                    song.getGenre(),
-                    song.getLength(),
-                    song.getAlbumName()
+                    truncate(song.getTitle(), 25),
+                    truncate(song.getGenre(), 15),
+                    truncate(song.getLength(), 10),
+                    truncate(song.getAlbumName(), 25)
             );
         }
 
-        System.out.println("--------------------------------------------------------------------------------");
+        printSongTableBorder();
+    }
 
-        return true;
+    private void printSongTableBorder() {
+
+        System.out.println(
+                "+-------+---------------------------+-----------------+------------+---------------------------+"
+        );
+    }
+
+    private String truncate(String value, int maxLength) {
+
+        if (value == null) {
+            return "";
+        }
+
+        if (value.length() <= maxLength) {
+            return value;
+        }
+
+        return value.substring(0, maxLength - 3) + "...";
+    }
+
+    private void printAlbumSelectionTableBorder() {
+        System.out.println(
+                "+-------+--------------------------------+------------+"
+        );
     }
 
     private boolean displayArchivedSongs() {
@@ -148,26 +185,7 @@ public class SongView {
 
         System.out.println("\n==================== ARCHIVED SONGS ====================");
 
-        System.out.printf(
-                "%-5s %-25s %-15s %-10s %-25s%n",
-                "ID", "TITLE", "GENRE", "LENGTH", "ALBUM"
-        );
-
-        System.out.println("--------------------------------------------------------------------------------");
-
-        for (Song song : songs) {
-
-            System.out.printf(
-                    "%-5d %-25.25s %-15.15s %-10.10s %-25.25s%n",
-                    song.getId(),
-                    song.getTitle(),
-                    song.getGenre(),
-                    song.getLength(),
-                    song.getAlbumName()
-            );
-        }
-
-        System.out.println("--------------------------------------------------------------------------------");
+        displaySongTable(songs);
 
         return true;
     }
@@ -181,16 +199,27 @@ public class SongView {
         }
 
         System.out.println("\n========== AVAILABLE ALBUMS ==========");
-        System.out.printf("%-5s %-30s %-10s%n", "ID", "ALBUM NAME", "YEAR");
+
+        printAlbumSelectionTableBorder();
+
+        System.out.printf(
+                "| %-5s | %-30s | %-10s |%n",
+                "ID", "ALBUM NAME", "YEAR"
+        );
+
+        printAlbumSelectionTableBorder();
 
         for (Album album : albums) {
+
             System.out.printf(
-                    "%-5d %-30.30s %-10d%n",
+                    "| %-5d | %-30s | %-10d |%n",
                     album.getId(),
-                    album.getName(),
+                    truncate(album.getName(), 30),
                     album.getYear()
             );
         }
+
+        printAlbumSelectionTableBorder();
 
         System.out.println("======================================");
 
@@ -282,16 +311,27 @@ public class SongView {
         }
 
         System.out.println("\n========== AVAILABLE ALBUMS ==========");
-        System.out.printf("%-5s %-30s %-10s%n", "ID", "ALBUM NAME", "YEAR");
+
+        printAlbumSelectionTableBorder();
+
+        System.out.printf(
+                "| %-5s | %-30s | %-10s |%n",
+                "ID", "ALBUM NAME", "YEAR"
+        );
+
+        printAlbumSelectionTableBorder();
 
         for (Album album : albums) {
+
             System.out.printf(
-                    "%-5d %-30.30s %-10d%n",
+                    "| %-5d | %-30s | %-10d |%n",
                     album.getId(),
-                    album.getName(),
+                    truncate(album.getName(), 30),
                     album.getYear()
             );
         }
+
+        printAlbumSelectionTableBorder();
 
         System.out.println("======================================");
 
@@ -453,6 +493,7 @@ public class SongView {
     }
 
     private void searchSong() {
+
         System.out.println("\n===== SEARCH ACTIVE SONGS =====");
 
         System.out.print("Enter Song Title or Keyword: ");
@@ -472,24 +513,6 @@ public class SongView {
 
         System.out.println("\n==================== SEARCH RESULTS ====================");
 
-        System.out.printf(
-                "%-5s %-25s %-15s %-10s %-25s%n",
-                "ID", "TITLE", "GENRE", "LENGTH", "ALBUM"
-        );
-
-        System.out.println("--------------------------------------------------------------------------------");
-
-        for (Song song : songs) {
-            System.out.printf(
-                    "%-5d %-25.25s %-15.15s %-10.10s %-25.25s%n",
-                    song.getId(),
-                    song.getTitle(),
-                    song.getGenre(),
-                    song.getLength(),
-                    song.getAlbumName()
-            );
-        }
-
-        System.out.println("--------------------------------------------------------------------------------");
+        displaySongTable(songs);
     }
 }

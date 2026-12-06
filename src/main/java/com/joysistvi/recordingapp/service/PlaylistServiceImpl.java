@@ -38,7 +38,24 @@ public class PlaylistServiceImpl implements PlaylistService {
     @Override
     public boolean createPlaylist(String name, int userId) {
 
-        if (!isValidName(name) || !isActiveUser(userId)) {
+        if (!isValidName(name)) {
+            System.out.println(
+                    "Validation Error: Playlist name is required and must not exceed 100 characters."
+            );
+            return false;
+        }
+
+        if (userId <= 0) {
+            System.out.println(
+                    "Validation Error: User ID must be greater than 0."
+            );
+            return false;
+        }
+
+        if (!isActiveUser(userId)) {
+            System.out.println(
+                    "Validation Error: Playlist owner does not exist or is archived."
+            );
             return false;
         }
 
@@ -51,7 +68,31 @@ public class PlaylistServiceImpl implements PlaylistService {
     @Override
     public boolean updatePlaylist(int id, String name, int userId) {
 
-        if (id <= 0 || !isValidName(name) || !isActiveUser(userId)) {
+        if (id <= 0) {
+            System.out.println(
+                    "Validation Error: Playlist ID must be greater than 0."
+            );
+            return false;
+        }
+
+        if (!isValidName(name)) {
+            System.out.println(
+                    "Validation Error: Playlist name is required and must not exceed 100 characters."
+            );
+            return false;
+        }
+
+        if (userId <= 0) {
+            System.out.println(
+                    "Validation Error: User ID must be greater than 0."
+            );
+            return false;
+        }
+
+        if (!isActiveUser(userId)) {
+            System.out.println(
+                    "Validation Error: Playlist owner does not exist or is archived."
+            );
             return false;
         }
 
@@ -68,6 +109,9 @@ public class PlaylistServiceImpl implements PlaylistService {
     public boolean deletePlaylist(int id) {
 
         if (id <= 0) {
+            System.out.println(
+                    "Validation Error: Playlist ID must be greater than 0."
+            );
             return false;
         }
 
@@ -79,6 +123,9 @@ public class PlaylistServiceImpl implements PlaylistService {
     public boolean archivePlaylist(int id) {
 
         if (id <= 0) {
+            System.out.println(
+                    "Validation Error: Playlist ID must be greater than 0."
+            );
             return false;
         }
 
@@ -90,6 +137,9 @@ public class PlaylistServiceImpl implements PlaylistService {
     public boolean restorePlaylist(int id) {
 
         if (id <= 0) {
+            System.out.println(
+                    "Validation Error: Playlist ID must be greater than 0."
+            );
             return false;
         }
 
@@ -101,6 +151,9 @@ public class PlaylistServiceImpl implements PlaylistService {
     public List<Playlist> searchPlaylists(String keyword) {
 
         if (keyword == null || keyword.trim().isEmpty()) {
+            System.out.println(
+                    "Validation Error: Playlist search keyword is required."
+            );
             return Collections.emptyList();
         }
 

@@ -3,6 +3,8 @@ package com.joysistvi.recordingapp.view;
 import com.joysistvi.recordingapp.model.Artist;
 import com.joysistvi.recordingapp.service.ArtistService;
 
+//console util
+import com.joysistvi.recordingapp.util.ConsoleUtils;
 import java.util.List;
 import java.util.Scanner;
 
@@ -36,15 +38,7 @@ public class ArtistView {
             return;
         }
 
-        System.out.printf("%-5s %-30s%n",
-                "ID", "Artist Name");
-
-        for (Artist artist : artists) {
-
-            System.out.printf("%-5d %-30s%n",
-                    artist.getId(),
-                    artist.getName());
-        }
+        displayArtistTable(artists);
     }
 
     public void promptCreateArtist() {
@@ -97,15 +91,61 @@ public class ArtistView {
             return;
         }
 
-        System.out.printf("%-5s %-30s%n",
+        displayArtistTable(artists);
+    }
+
+
+    private void displayArtistTable(List<Artist> artists) {
+
+        printArtistTableBorder();
+
+        System.out.printf("| %-5s | %-30s |%n",
                 "ID", "Artist Name");
+
+        printArtistTableBorder();
 
         for (Artist artist : artists) {
 
-            System.out.printf("%-5d %-30s%n",
+            System.out.printf("| %-5d | %-30s |%n",
                     artist.getId(),
-                    artist.getName());
+                    truncate(artist.getName(), 30));
         }
+
+        printArtistTableBorder();
+    }
+
+    private void printArtistTableBorder() {
+
+        StringBuilder border = new StringBuilder();
+
+        border.append("+");
+
+        for (int i = 0; i < 7; i++) {
+            border.append("-");
+        }
+
+        border.append("+");
+
+        for (int i = 0; i < 32; i++) {
+            border.append("-");
+        }
+
+        border.append("+");
+
+        System.out.println(border.toString());
+    }
+
+    private String truncate(String value, int maxLength) {
+
+        if (value == null) {
+            return "";
+        }
+
+        if (value.length() <= maxLength) {
+            return value;
+        }
+
+        return value.substring(0, maxLength - 3) + "...";
     }
 
     public void promptRestoreArtist() {
@@ -389,16 +429,7 @@ public class ArtistView {
                 continue;
             }
 
-            System.out.printf("%-5s %-30s%n",
-                    "ID", "Artist Name");
-
-            for (Artist artist : artists) {
-
-                System.out.printf("%-5d %-30s%n",
-                        artist.getId(),
-                        artist.getName());
-            }
-
+            displayArtistTable(artists);
             return;
         }
     }
@@ -417,6 +448,8 @@ public class ArtistView {
 
     public void handleMenu() {
 
+        ConsoleUtils.clearScreen();
+
         while (true) {
 
             System.out.println("\n=== ARTIST MANAGEMENT ===");
@@ -434,6 +467,7 @@ public class ArtistView {
             switch (choice) {
 
                 case 1:
+                    ConsoleUtils.clearScreen();
                     displayAllArtists();
                     break;
 

@@ -138,7 +138,7 @@
 
             String sql = "UPDATE songs " +
                     "SET title = ?, genre = ?, length = ?, album_id = ? " +
-                    "WHERE id = ?;";
+                    "WHERE id = ? AND is_archived = 0;";
 
             try (Connection connection = dbConnection.getConnection();
                  PreparedStatement preparedStatement =
